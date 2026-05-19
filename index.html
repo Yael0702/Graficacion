@@ -4,60 +4,42 @@
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Graficador de funciones</title>
+    <title>Grafico de barras</title>
     <link rel="stylesheet" href="./style/index.css">
   </head>
   <body>
     <main class="page">
       <header class="topbar">
         <h1>Graficacion</h1>
-        <p>Proyecto de funciones en canvas</p>
+        <p>Proyecto de barras en canvas</p>
       </header>
 
       <section class="workspace">
         <div class="panel">
           <h2>Panel de control</h2>
-          <label for="function-input">Funcion</label>
-          <input id="function-input" type="text" placeholder="Ejemplo: Math.sin(x)">
-
-          <div class="toggle-group">
-            <label class="toggle-item" for="show-axes">
-              <input id="show-axes" type="checkbox" checked>
-              <span>Mostrar ejes</span>
-            </label>
-            <label class="toggle-item" for="show-grid">
-              <input id="show-grid" type="checkbox" checked>
-              <span>Mostrar cuadricula</span>
-            </label>
-          </div>
+          <label for="data-input">Entrada de parametros</label>
+          <textarea id="data-input" rows="6" placeholder="Ejemplo&#10;20,50,10,40,25"></textarea>
 
           <div class="button-row">
-            <button id="draw-button" type="button">Graficar</button>
+            <button id="draw-button" type="button">Dibujar</button>
             <button id="example-button" type="button" class="button-soft">Ejemplo</button>
-          </div>
-
-          <div class="button-row">
-            <button id="zoom-in" type="button" class="button-soft">Zoom +</button>
-            <button id="zoom-out" type="button" class="button-soft">Zoom -</button>
-            <button id="reset-view" type="button" class="button-soft">Reset</button>
           </div>
 
           <p id="error-text" class="error-text"></p>
 
           <div class="info-box">
-            <p><strong>Funcion actual:</strong> <span id="active-function"></span></p>
-            <p><strong>Vista:</strong> <span id="status-text"></span></p>
+            <p><strong>Formato:</strong> valores separados por comas o nombre,valor por linea</p>
+            <p id="status-text"></p>
           </div>
 
           <div class="help-box">
-            <h3>Funciones de prueba</h3>
+            <h3>Datos de prueba</h3>
             <ul>
-              <li><code>x</code></li>
-              <li><code>x*x - 4</code></li>
-              <li><code>Math.sin(x)</code></li>
-              <li><code>Math.cos(x) * x</code></li>
+              <li><code>20,50,10,40,25</code></li>
+              <li><code>Enero,20</code></li>
+              <li><code>Febrero,50</code></li>
+              <li><code>Marzo,10</code></li>
             </ul>
-            <p>Tambien puedes usar la rueda del mouse sobre la grafica para acercar o alejar.</p>
           </div>
         </div>
 
