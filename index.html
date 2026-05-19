@@ -1,86 +1,78 @@
 <!doctype html>
-<html class="no-js" lang="en">
+<html class="no-js" lang="es">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Foundation Starter Template</title>
-    <!-- Compressed CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" 
-        rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+    <title>Graficador de funciones</title>
     <link rel="stylesheet" href="./style/index.css">
-    </head>
+  </head>
   <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">Graficación</a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarNavDropdown">
-            <ul class="navbar-nav">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Abrir</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">Vizualizar</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">Expand</a>
-              </li>
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                  About
-                </a>
-                <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                  <li><a class="dropdown-item" href="#">Development Team </a></li>
-                  <li><a class="dropdown-item" href="#">Version</a></li>
-                  <li><a class="dropdown-item" href="#">Contact</a></li>
-                </ul>
-              </li>
+    <main class="page">
+      <header class="topbar">
+        <h1>Graficacion</h1>
+        <p>Proyecto de funciones en canvas</p>
+      </header>
+
+      <section class="workspace">
+        <div class="panel">
+          <h2>Panel de control</h2>
+          <label for="function-input">Funcion</label>
+          <input id="function-input" type="text" placeholder="Ejemplo: Math.sin(x)">
+
+          <div class="toggle-group">
+            <label class="toggle-item" for="show-axes">
+              <input id="show-axes" type="checkbox" checked>
+              <span>Mostrar ejes</span>
+            </label>
+            <label class="toggle-item" for="show-grid">
+              <input id="show-grid" type="checkbox" checked>
+              <span>Mostrar cuadricula</span>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button id="draw-button" type="button">Graficar</button>
+            <button id="example-button" type="button" class="button-soft">Ejemplo</button>
+          </div>
+
+          <div class="button-row">
+            <button id="zoom-in" type="button" class="button-soft">Zoom +</button>
+            <button id="zoom-out" type="button" class="button-soft">Zoom -</button>
+            <button id="reset-view" type="button" class="button-soft">Reset</button>
+          </div>
+
+          <p id="error-text" class="error-text"></p>
+
+          <div class="info-box">
+            <p><strong>Funcion actual:</strong> <span id="active-function"></span></p>
+            <p><strong>Vista:</strong> <span id="status-text"></span></p>
+          </div>
+
+          <div class="help-box">
+            <h3>Funciones de prueba</h3>
+            <ul>
+              <li><code>x</code></li>
+              <li><code>x*x - 4</code></li>
+              <li><code>Math.sin(x)</code></li>
+              <li><code>Math.cos(x) * x</code></li>
             </ul>
+            <p>Tambien puedes usar la rueda del mouse sobre la grafica para acercar o alejar.</p>
           </div>
         </div>
-      </nav>
 
-      <div class="card text-center">
-        <div class="card-header">
-          Canvas de vizualizaion
-        </div>
-        <div class="chart card-img-bottom">
-            <canvas id="circlechart" width="640" height="480"></canvas>
+        <div class="canvas-card">
+          <div class="canvas-header">
+            <h2>Canvas de visualizacion</h2>
+            <p>Area de dibujo disponible</p>
           </div>
-        <div class="card-body">
-          <h5 class="card-title">Special title treatment</h5>
-          <p class="card-text">Está es el área de dibujo dosponible.</p>
-          
-          
+          <div class="chart">
+            <canvas id="circlechart" width="900" height="520"></canvas>
+          </div>
         </div>
-        
-        <div class="card-footer text-muted">
-          2 days ago
-        </div>
-      </div>
+      </section>
+    </main>
 
-      <footer id="footer" class="pb-4 pt-4">
-        <div class="container">
-          <div class="row text-center">
-            <div class="col-12 col-lg">
-              <a href="https://github.com/jorrgeCruz/graphics">Repositorio Principal </a>
-            </div>
-            <div class="col-12 col-lg">
-              <a href="#">Contáctanos</a>
-            </div>
-            <div class="col-12 col-lg">
-              <a href="#">Estudiantes</a>
-            </div>
-          </div>
-        </div>
-      </footer>
-     <!-- Compressed JavaScript -->
-     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js" 
-        integrity="sha384-b5kHyXgcpbZJO/tY9Ul7kGkf1S0CWuKcCD38l8YkeH8z8QjE0GmW1gYU5S9FOnJ0" crossorigin="anonymous">
-    </script>
     <script src="./dist/src/index.js" type="module"></script>
   </body>
 </html>
